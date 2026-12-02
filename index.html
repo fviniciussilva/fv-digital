@@ -3,36 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fernando Vinícius | Sites Rápidos & Automação de WhatsApp para Comércios em SP</title>
-  <meta name="description" content="Transforme cliques do Google Maps e Instagram em pedidos e agendamentos prontos no seu WhatsApp em 24 horas, sem mensalidade obrigatória." />
+  <title>FV.Digital | Sites Rápidos, Cardápios & Automação de WhatsApp em SP</title>
+  <meta name="description" content="Páginas profissionais rápidas com catálogo interativo e triagem automática no WhatsApp para comércios em São Paulo. Entrega em 24h sem mensalidade obrigatória." />
   <link rel="stylesheet" href="index.css" />
 </head>
 <body>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#topo" class="brand-mark" id="nav-logo">FV<span>.Digital</span></a>
+
       <nav class="header-nav" aria-label="Navegação principal">
-        <a href="#simulador" id="nav-simulador">Testar na Prática</a>
+        <a href="#simulador" id="nav-simulador">Simulador</a>
+        <a href="#calculadora" id="nav-calculadora">Calculadora de Lucro</a>
         <a href="#projetos" id="nav-projetos">Projetos em SP</a>
-        <a href="#planos" id="nav-planos">Planos e Valores</a>
+        <a href="#planos" id="nav-planos">Planos</a>
+        <a href="gerador.html" id="nav-gerador" style="color: var(--brand); font-weight: 800;">⚡ Gerador de Vendas</a>
       </nav>
-      <a href="https://wa.me/5511939432371?text=Ol%C3%A1%20Fernando!%20Quero%20ver%20uma%20pr%C3%A9via%20de%20site%20%2B%20automa%C3%A7%C3%A3o%20para%20o%20meu%20com%C3%A9rcio." target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="header-cta-btn">Chamar no WhatsApp</a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="theme-toggle-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema">
+          🌙
+        </button>
+        <a href="gerador.html" class="btn btn-warm btn-sm" id="header-generator-btn">
+          ⚡ Gerador de Lojas
+        </a>
+        <a href="https://wa.me/5511939432371?text=Ol%C3%A1%20Fernando!%20Quero%20ver%20uma%20pr%C3%A9via%20de%20site%20%2B%20automa%C3%A7%C3%A3o%20para%20o%20meu%20com%C3%A9rcio." target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="header-cta-btn">
+          WhatsApp
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menu">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="gerador.html" id="drawer-gerador" style="color: var(--brand);">⚡ Abrir Gerador de Vendas & Lojas →</a>
+      <a href="#simulador" class="drawer-link">Testar Simulador de Nichos</a>
+      <a href="#calculadora" class="drawer-link">Calculadora de Economia</a>
+      <a href="#projetos" class="drawer-link">Projetos Reais em SP</a>
+      <a href="#planos" class="drawer-link">Planos (R$ 350 a R$ 790)</a>
+      <a href="#duvidas" class="drawer-link">Dúvidas Frequentes</a>
     </div>
   </header>
 
   <main id="topo">
+    <!-- HERO -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow">São Paulo • Entrega Expressa em 24h</div>
-          <h1>Pare de perder clientes no WhatsApp enquanto você está trabalhando.</h1>
+          <div class="eyebrow">São Paulo • 10 Nichos Prontos • Entrega em 24h</div>
+          <h1>Transforme cliques do Google e Instagram em pedidos prontos no seu WhatsApp.</h1>
           <p class="hero-lead">
-            Eu construo a página profissional do seu comércio integrada com triagem rápida de pedidos e agendamentos. Seu cliente escolhe tudo em 3 toques no celular e já chega pronto no seu WhatsApp — sem taxas de aplicativo.
+            Construo a página oficial do seu comércio com catálogo interativo, cálculo automático no Pix e triagem de atendimento 24h — sem você perder vendas ocupado e sem pagar 25% de comissão para aplicativos.
           </p>
+
+          <!-- Instant Live Store Preview Generator right on Home! -->
+          <div class="instant-builder-card">
+            <div class="instant-builder-title">
+              <span>✨ Veja agora como ficaria a página da sua loja (Grátis em 3s):</span>
+              <a href="gerador.html" id="hero-open-full-generator" style="color: var(--brand); text-decoration: none; font-size: 0.78rem;">Painel Gerador Completo →</a>
+            </div>
+            <form id="instant-preview-form" class="instant-builder-row">
+              <input type="text" id="quick-store-name" class="input-field" placeholder="Digite o nome do comércio..." required />
+              <select id="quick-store-niche" class="select-field" aria-label="Escolha o ramo"></select>
+              <button type="submit" class="btn btn-primary btn-sm" id="quick-generate-btn" style="white-space: nowrap; padding: 0.7rem 1.1rem;">
+                Gerar Loja Ao Vivo ↗
+              </button>
+            </form>
+          </div>
+
           <div class="hero-actions">
             <a href="#planos" class="btn btn-primary" id="hero-primary-cta">Ver Pacotes (A partir de R$ 350)</a>
-            <a href="#projetos" class="btn btn-secondary" id="hero-secondary-cta">Ver Sistemas Reais</a>
+            <a href="gerador.html" class="btn btn-secondary" id="hero-generator-cta">⚡ Acessar Gerador de Vendas</a>
           </div>
 
           <div class="trust-metrics">
@@ -46,28 +88,27 @@
             </div>
             <div>
               <div class="metric-value">100% Seu</div>
-              <div class="metric-label">Pagamento direto no seu Pix</div>
+              <div class="metric-label">Dinheiro cai direto no seu Pix</div>
             </div>
           </div>
         </div>
 
-        <!-- Live Simulator -->
+        <!-- 10-Niche Live Simulator -->
         <div class="simulator-shell" id="simulador">
           <div class="sim-toolbar">
-            <span style="font-size: 0.78rem; font-weight: 700; color: var(--ink-secondary);">Teste como seu cliente vê:</span>
-            <div class="sim-niche-tabs" id="sim-niche-tabs">
-              <button type="button" class="niche-chip active" id="chip-barbearia" data-niche="barbearia">💈 Barbearia</button>
-              <button type="button" class="niche-chip" id="chip-delivery" data-niche="delivery">🍔 Delivery</button>
-              <button type="button" class="niche-chip" id="chip-clinica" data-niche="clinica">🦷 Clínica</button>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <span style="font-size: 0.78rem; font-weight: 800; color: var(--ink-primary);">Simule 10 ramos diferentes:</span>
+              <a href="demo.html?nicho=barbearia" id="sim-open-full-store" class="case-link" style="font-size: 0.76rem;">Abrir loja completa deste nicho ↗</a>
             </div>
+            <div class="sim-niche-tabs" id="sim-niche-tabs"></div>
           </div>
 
-          <div class="chat-header">
+          <div class="chat-header" id="sim-chat-header">
             <div>
               <div class="chat-header-title" id="sim-store-title">Atendimento Rápido • Barbearia</div>
-              <div class="chat-header-status">Online 24h • Resposta Instantânea</div>
+              <div class="chat-header-status" id="sim-store-status">● Online 24h • Triagem Automática</div>
             </div>
-            <button type="button" class="btn btn-secondary btn-sm" id="sim-reset-btn" style="padding: 0.3rem 0.65rem; font-size: 0.75rem;">Reiniciar</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="sim-reset-btn" style="padding: 0.3rem 0.65rem; font-size: 0.74rem;">Reiniciar</button>
           </div>
 
           <div class="chat-viewport" id="sim-chat-viewport" aria-live="polite"></div>
@@ -76,12 +117,62 @@
       </div>
     </section>
 
-    <section class="section" id="projetos">
+    <!-- INTERACTIVE ROI / SAVINGS CALCULATOR -->
+    <section class="section section-subtle reveal" id="calculadora">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Matemática na Ponta do Lápis</div>
+          <h2>Quanto dinheiro seu comércio perde todo mês em taxas ou demora no WhatsApp?</h2>
+          <p>Arraste as barras abaixo de acordo com a realidade da sua loja e veja em quantos dias sua página própria se paga sozinha.</p>
+        </div>
+
+        <div class="roi-box">
+          <div style="display: flex; flex-direction: column; gap: 1.35rem;">
+            <div>
+              <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem; margin-bottom: 0.4rem;">
+                <label for="roi-orders">Pedidos ou agendamentos por dia:</label>
+                <span id="roi-orders-val" style="font-family: 'JetBrains Mono', monospace; color: var(--brand);">8 por dia</span>
+              </div>
+              <input type="range" id="roi-orders" class="range-slider" min="2" max="40" value="8" />
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem; margin-bottom: 0.4rem;">
+                <label for="roi-ticket">Valor médio por cliente (Ticket Médio):</label>
+                <span id="roi-ticket-val" style="font-family: 'JetBrains Mono', monospace; color: var(--brand);">R$ 55</span>
+              </div>
+              <input type="range" id="roi-ticket" class="range-slider" min="25" max="250" step="5" value="55" />
+            </div>
+
+            <p style="margin: 0; font-size: 0.84rem; color: var(--ink-muted);">
+              *Cálculo conservador considerando apenas 30% dos clientes recomprando/agendando direto pelo seu link (economizando ~23% de taxas de apps ou salvando leads que desistiriam esperando resposta).
+            </p>
+          </div>
+
+          <div class="roi-result-panel">
+            <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 0.3rem;">
+              Lucro Recuperado p/ o Seu Bolso:
+            </div>
+            <div class="roi-big-number" id="roi-monthly-saving">R$ 910 / mês</div>
+            <div style="font-size: 0.9rem; font-weight: 600; color: var(--ink-secondary); margin: 0.35rem 0 1rem;" id="roi-yearly-saving">
+              Mais de R$ 10.920 economizados em 1 ano!
+            </div>
+            <div style="padding: 0.75rem; border-radius: 8px; background: var(--brand-soft); font-size: 0.83rem; font-weight: 700; color: var(--ink-primary); margin-bottom: 1rem;" id="roi-payback-text">
+              ⚡ O pacote de R$ 550 se paga inteiro em apenas 18 dias!
+            </div>
+            <a href="#planos" class="btn btn-primary btn-sm" style="width: 100%;">Quero Estancar Essa Perda Agora</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO CASES -->
+    <section class="section reveal" id="projetos">
       <div class="container">
         <div class="section-header">
           <div class="eyebrow">Experiência Real de Balcão e Código</div>
-          <h2>Desenvolvido por quem entende de comércio local na prática.</h2>
-          <p>Mais de 6 anos atendendo clientes reais em São Paulo aliados à engenharia de software em Python e Web.</p>
+          <h2>Desenvolvido por quem vive comércio local na prática em São Paulo.</h2>
+          <p>Mais de 6 anos atendendo clientes reais aliados à engenharia de software em Python, Automação e Web moderna.</p>
         </div>
 
         <div class="cases-grid">
@@ -89,7 +180,7 @@
             <div>
               <div class="case-tag">Assistência Técnica • SP</div>
               <h3>Solucell SP & DeliveryCell</h3>
-              <p>Plataforma web responsiva e funil de orçamento rápido criado para converter buscas urgentes de conserto de smartphones em atendimentos reais.</p>
+              <p>Plataforma web responsiva e funil de orçamento rápido criada para converter buscas urgentes de reparo de smartphones em clientes no balcão e via coleta.</p>
             </div>
             <a href="https://solucell-sp.vercel.app" target="_blank" rel="noopener" class="case-link" id="case-link-solucell">Visitar projeto online →</a>
           </article>
@@ -98,7 +189,7 @@
             <div>
               <div class="case-tag">Automação Python • B2B</div>
               <h3>Solutech Bot</h3>
-              <p>Sistema automatizado de consulta instantânea de peças e preços para eliminar espera no atendimento via WhatsApp.</p>
+              <p>Sistema automatizado de consulta instantânea de peças, telas e preços em banco de dados para eliminar fila de espera no WhatsApp.</p>
             </div>
             <a href="https://solucell-bot.streamlit.app" target="_blank" rel="noopener" class="case-link" id="case-link-bot">Testar sistema online →</a>
           </article>
@@ -107,7 +198,7 @@
             <div>
               <div class="case-tag">Gastronomia & Delivery • Cambuci</div>
               <h3>Açaí Flow</h3>
-              <p>Aplicação de catálogo interativo, combos estratégicos e carrinho dinâmico desenhada para maximizar margem fora das taxas dos aplicativos.</p>
+              <p>Aplicação de catálogo interativo, combos estratégicos e carrinho dinâmico desenhada para maximizar margem líquida fora das taxas de apps.</p>
             </div>
             <a href="https://github.com/fviniciussilva/acai-flow" target="_blank" rel="noopener" class="case-link" id="case-link-acai">Ver arquitetura no GitHub →</a>
           </article>
@@ -115,12 +206,13 @@
       </div>
     </section>
 
-    <section class="section" id="planos">
+    <!-- PRICING -->
+    <section class="section section-subtle reveal" id="planos">
       <div class="container">
         <div class="section-header">
-          <div class="eyebrow">Investimento Transparente</div>
+          <div class="eyebrow">Investimento Único & Transparente</div>
           <h2>Escolha o pacote ideal para o momento do seu negócio.</h2>
-          <p>Pagamento facilitado: 50% de sinal no Pix para iniciar hoje e 50% somente após você aprovar tudo funcionando no seu celular.</p>
+          <p>Segurança total: 50% de sinal no Pix para iniciar hoje e 50% somente após você testar e aprovar tudo funcionando no seu celular.</p>
         </div>
 
         <div class="pricing-grid">
@@ -131,10 +223,10 @@
               <div class="price-split">Entrada de R$ 175 + R$ 175 na entrega</div>
               <ul class="feature-list">
                 <li>Página rápida ideal para Bio do Instagram e Google Maps</li>
-                <li>Apresentação dos principais serviços, fotos e preços</li>
+                <li>Vitrine de serviços/produtos com fotos e preços claros</li>
                 <li>Endereço integrado ao GPS + Horário de funcionamento</li>
                 <li>Botão direto para WhatsApp com mensagem personalizada</li>
-                <li>Hospedagem gratuita inclusa (sem mensalidade)</li>
+                <li>Hospedagem gratuita inclusa (zero mensalidade)</li>
               </ul>
             </div>
             <button type="button" class="btn btn-secondary plan-select-btn" id="btn-plan-350" data-plan="Página Express Mobile (R$ 350)">Quero o Plano Express</button>
@@ -142,16 +234,16 @@
 
           <article class="price-card featured">
             <div>
-              <span class="featured-flag">Mais escolhido por comércios</span>
+              <span class="featured-flag">⭐ Mais escolhido por comércios</span>
               <h3 class="price-title">Site + Triagem WhatsApp</h3>
               <div class="price-amount">R$ 550</div>
               <div class="price-split">Entrada de R$ 275 + R$ 275 na entrega</div>
               <ul class="feature-list">
                 <li>Tudo do plano Página Express Mobile</li>
-                <li>Assistente interativo de autoatendimento (24h por dia)</li>
-                <li>Coleta serviço/pedido, horário e forma de pagamento</li>
-                <li>Envia o resumo mastigado direto para o seu WhatsApp</li>
-                <li>Arte de QR Code pronta para balcão ou embalagem</li>
+                <li>Catálogo interativo com filtro por categorias e busca</li>
+                <li>Assistente de autoatendimento 24h (qualifica o cliente)</li>
+                <li>Sacola/Agendador envia resumo pronto pro seu WhatsApp</li>
+                <li>Arte de QR Code pronta para balcão ou embalagem delivery</li>
               </ul>
             </div>
             <button type="button" class="btn btn-primary plan-select-btn" id="btn-plan-550" data-plan="Site + Triagem WhatsApp (R$ 550)">Quero Site + Automação</button>
@@ -163,15 +255,77 @@
               <div class="price-amount">R$ 790</div>
               <div class="price-split">Entrada de R$ 395 + R$ 395 na entrega</div>
               <ul class="feature-list">
-                <li>Site completo + Cardápio ou Orçamentador com soma automática</li>
-                <li>Upsell de adicionais / combos de maior lucro</li>
-                <li>Integração de Chave Pix Copia e Cola no fechamento</li>
+                <li>Tudo do pacote Site + Triagem WhatsApp</li>
+                <li>Upsell automático de adicionais (aumenta o ticket médio)</li>
+                <li>Cálculo automático de desconto no Pix na finalização</li>
                 <li>Padronização profissional do perfil no Google Meu Negócio</li>
-                <li>Configuração de domínio próprio (.com.br)</li>
+                <li>Configuração de domínio próprio (.com.br) + Suporte VIP</li>
               </ul>
             </div>
             <button type="button" class="btn btn-secondary plan-select-btn" id="btn-plan-790" data-plan="Ecossistema Local Pro (R$ 790)">Quero o Ecossistema Pro</button>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ + GENERATOR BANNER -->
+    <section class="section reveal" id="duvidas">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Tire Suas Dúvidas</div>
+          <h2>Perguntas frequentes de lojistas e prestadores de serviço.</h2>
+        </div>
+
+        <div class="faq-list" id="main-faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger">
+              <span>Preciso pagar mensalidade obrigatória para manter o site no ar?</span>
+              <span>−</span>
+            </button>
+            <div class="faq-answer">
+              Não! Utilizamos infraestrutura moderna em nuvem (Vercel / GitHub) com certificado de segurança HTTPS incluso gratuitamente. Você paga apenas a criação única (e só contrata plano mensal de R$ 69 se quiser que eu faça atualizações constantes de cardápio e campanhas pra você).
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Em quanto tempo minha página fica pronta para divulgar?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Em até 24 horas após o envio das suas informações básicas (logo ou foto da fachada, lista de serviços/produtos com preços e horário de atendimento).
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Posso ver uma demonstração com o nome do meu comércio antes?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Sim! Você pode usar nosso <a href="gerador.html" style="color: var(--brand); font-weight: 700;">Gerador de Lojas Ao Vivo</a> agora mesmo para testar 10 nichos completos com o nome da sua empresa na hora.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>O dinheiro das vendas passa por alguma plataforma ou cai direto pra mim?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Cai 100% direto na sua conta! Não cobramos nenhuma porcentagem sobre suas vendas. O pedido chega mastigado no seu WhatsApp e o cliente paga direto no seu Pix ou maquininha.
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Generator Banner -->
+        <div class="case-card" style="margin-top: 2.5rem; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; border-color: var(--brand);">
+          <div style="max-width: 600px;">
+            <div class="eyebrow" style="margin-bottom: 0.25rem;">Ferramenta Interativa FV.Digital</div>
+            <h3 style="margin: 0 0 0.35rem; font-size: 1.25rem;">Acesse o Gerador de Vendas & Lojas Personalizadas</h3>
+            <p style="margin: 0;">Crie links de demonstração sob medida em 5 segundos para qualquer um dos 10 nichos locais, salve seus prospectos no celular e dispare com 1 clique no WhatsApp.</p>
+          </div>
+          <a href="gerador.html" class="btn btn-warm" id="bottom-generator-cta">⚡ Abrir Gerador de Vendas →</a>
         </div>
       </div>
     </section>
@@ -182,12 +336,17 @@
       <div>
         <strong>Fernando Vinícius da Silva</strong> • Desenvolvimento Web & Automação Comercial — São Paulo, SP
       </div>
-      <div>
-        WhatsApp: <a href="https://wa.me/5511939432371?text=Ol%C3%A1%20Fernando!%20Vi%20seu%20site%20FV.Digital%20e%20quero%20conversar." target="_blank" rel="noopener" id="footer-whatsapp" style="color: var(--brand); font-weight: 700;">(11) 93943-2371</a> • <a href="mailto:fv050795@gmail.com" id="footer-email" style="color: var(--ink-secondary); font-weight: 600;">fv050795@gmail.com</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+        <a href="gerador.html" id="footer-generator-link" style="color: var(--accent-warm); font-weight: 800; text-decoration: none;">⚡ Painel Gerador</a>
+        <span>•</span>
+        <a href="https://wa.me/5511939432371?text=Ol%C3%A1%20Fernando!%20Vi%20seu%20site%20FV.Digital%20e%20quero%20conversar." target="_blank" rel="noopener" id="footer-whatsapp" style="color: var(--brand); font-weight: 700; text-decoration: none;">WhatsApp: (11) 93943-2371</a>
+        <span>•</span>
+        <a href="mailto:fv050795@gmail.com" id="footer-email" style="color: var(--ink-secondary); font-weight: 600; text-decoration: none;">fv050795@gmail.com</a>
       </div>
     </div>
   </footer>
 
+  <script src="niches-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

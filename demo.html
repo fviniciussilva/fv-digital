@@ -3,272 +3,626 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prévia Exclusiva de Atendimento Digital | FV.Digital</title>
-  <meta name="description" content="Demonstração personalizada de página rápida integrada com triagem de pedidos e agendamentos via WhatsApp." />
+  <title>Loja Demonstrativa Oficial | FV.Digital</title>
+  <meta name="description" content="Página comercial demonstrativa com catálogo interativo, opcionais, cálculo no Pix e autoatendimento via WhatsApp." />
   <link rel="stylesheet" href="index.css" />
 </head>
 <body>
 
-  <!-- Top Owner Pitch Banner -->
-  <div style="background: var(--ink-primary); color: #ffffff; padding: 0.7rem 1rem; font-size: 0.84rem;">
-    <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
-      <span id="owner-banner-text">✨ Prévia demonstrativa criada especialmente para o seu negócio.</span>
-      <a id="owner-activate-top" href="https://wa.me/5511939432371" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="padding: 0.42rem 0.9rem; font-size: 0.8rem;">
-        Ativar no meu comércio em 24h →
-      </a>
+  <!-- Collapsible Top Pitch Banner for the Shop Owner -->
+  <div id="owner-top-bar" style="background: hsl(162, 28%, 10%); color: #ffffff; padding: 0.65rem 1rem; font-size: 0.82rem; border-bottom: 1px solid hsla(0,0%,100%,0.12);">
+    <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem;">
+      <span id="owner-banner-text">✨ Demonstração interativa criada especialmente para o seu comércio.</span>
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <a id="owner-activate-top" href="https://wa.me/5511939432371" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="padding: 0.38rem 0.85rem; font-size: 0.78rem;">
+          Ativar esta página em 24h →
+        </a>
+        <button type="button" id="hide-owner-bar" title="Ocultar barra de demonstração" style="background: transparent; border: 1px solid hsla(0,0%,100%,0.25); color: #fff; border-radius: 6px; padding: 0.3rem 0.55rem; cursor: pointer; font-size: 0.75rem;">
+          ✕
+        </button>
+      </div>
     </div>
   </div>
 
-  <main class="hero" style="padding-top: 2.25rem;">
-    <div class="container hero-grid">
-      <!-- Personalized Storefront Preview -->
-      <div>
-        <div class="eyebrow" id="store-eyebrow">Atendimento Digital • São Paulo</div>
-        <h1 id="store-name" style="margin-bottom: 0.85rem;">Barbearia Dom Pedro</h1>
-        <p class="hero-lead" id="store-subtitle">
-          Agende seu horário ou faça seu pedido em menos de 30 segundos direto pelo celular, sem fila de espera e sem precisar baixar aplicativo.
-        </p>
-
-        <div id="store-services" class="cases-grid" style="grid-template-columns: 1fr; gap: 0.85rem; margin-bottom: 1.75rem;"></div>
-
-        <div class="trust-metrics">
-          <div>
-            <div class="metric-value">⚡ 24h</div>
-            <div class="metric-label">Autoatendimento ativo</div>
-          </div>
-          <div>
-            <div class="metric-value" id="store-hood">Cambuci</div>
-            <div class="metric-label">Atendimento local rápido</div>
-          </div>
-          <div>
-            <div class="metric-value">Pix / Cartão</div>
-            <div class="metric-label">Direto sem taxa de app</div>
-          </div>
+  <!-- Store Sticky Header -->
+  <header class="site-header" id="store-header">
+    <div class="container header-inner">
+      <div style="min-width: 0;">
+        <div style="font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="header-store-name">
+          Carregando loja...
+        </div>
+        <div style="font-size: 0.75rem; color: var(--ink-muted); display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+          <span style="color: var(--brand); font-weight: 700;">● Aberto agora</span>
+          <span>•</span>
+          <span id="header-store-hood">São Paulo</span>
+          <span>•</span>
+          <span id="header-store-rating">★ 4.9</span>
         </div>
       </div>
 
-      <!-- Interactive WhatsApp Funnel -->
-      <div class="simulator-shell">
-        <div class="chat-header">
-          <div>
-            <div class="chat-header-title" id="bot-title">Assistente • Barbearia Dom Pedro</div>
-            <div class="chat-header-status">● Online agora — clique abaixo para testar</div>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="bot-reset" style="padding: 0.3rem 0.65rem; font-size: 0.75rem;">Reiniciar</button>
-        </div>
-
-        <div class="chat-viewport" id="bot-viewport" aria-live="polite"></div>
-        <div class="chat-replies" id="bot-replies"></div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="store-theme-btn" title="Alternar modo claro/escuro">🌙</button>
+        <a href="#assistente" class="btn btn-secondary btn-sm">💬 Assistente</a>
+        <button type="button" class="btn btn-primary btn-sm" id="header-cart-btn">
+          🛒 <span id="header-cart-count">0</span>
+        </button>
       </div>
     </div>
+  </header>
 
-    <!-- Bottom Conversion Box for the Merchant -->
-    <div class="container" style="margin-top: 3rem;">
-      <div class="case-card" style="flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; border-color: var(--brand); background: var(--bg-surface);">
-        <div style="max-width: 620px;">
-          <div class="eyebrow" style="margin-bottom: 0.3rem;">Pronto para colocar no ar amanhã</div>
-          <h2 style="margin: 0 0 0.35rem; font-size: 1.3rem;" id="bottom-pitch-title">Quer essa estrutura rodando com as suas fotos e preços?</h2>
-          <p style="margin: 0;">Entrega completa em 24h (Página Mobile + Triagem WhatsApp + QR Code de balcão) sem mensalidade obrigatória. Pagamento seguro: 50% de sinal e 50% só após aprovar no celular.</p>
+  <main style="padding-bottom: 5.5rem;">
+    <!-- Store Hero & Promo -->
+    <section style="padding: 2rem 0 1.5rem;">
+      <div class="container">
+        <div class="promo-strip" id="store-promo-strip">
+          <span id="store-promo-text">🔥 Oferta especial pedindo direto pelo site!</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--brand);" id="store-hours-badge">Seg a Sáb</span>
         </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
-          <a id="owner-activate-bottom" href="https://wa.me/5511939432371" target="_blank" rel="noopener" class="btn btn-primary">
-            Falar com Fernando no WhatsApp (11 93943-2371)
-          </a>
-          <a href="index.html#planos" class="btn btn-secondary">Ver Planos (R$ 350 – R$ 790)</a>
+
+        <div style="max-width: 740px; margin-bottom: 1.75rem;">
+          <div class="eyebrow" id="store-eyebrow">Catálogo Digital & Autoatendimento</div>
+          <h1 id="store-hero-title" style="font-size: clamp(1.75rem, 3.6vw, 2.55rem); line-height: 1.15; margin: 0 0 0.65rem; letter-spacing: -0.025em;">
+            Nome do Comércio
+          </h1>
+          <p id="store-hero-subtitle" style="margin: 0; color: var(--ink-secondary); font-size: 1rem;"></p>
+        </div>
+
+        <!-- Category Tabs + Live Search -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem; margin-bottom: 1.25rem;">
+          <div class="sim-niche-tabs" id="cat-tabs" style="padding-bottom: 0;"></div>
+          <div style="min-width: 230px; flex: 0 1 280px;">
+            <input type="search" id="catalog-search" class="input-field" placeholder="🔍 Buscar serviço ou produto..." style="padding: 0.52rem 0.8rem; font-size: 0.84rem;" />
+          </div>
+        </div>
+
+        <!-- Interactive Catalog Grid -->
+        <div class="store-catalog-grid" id="catalog-grid"></div>
+
+        <!-- Upsell Add-ons Panel -->
+        <div class="case-card" style="margin-top: 1.5rem; padding: 1.25rem;">
+          <div>
+            <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: var(--brand); margin-bottom: 0.25rem;">
+              ⚡ Turbine seu atendimento (Opcionais rápidos)
+            </div>
+            <p style="font-size: 0.84rem; margin-bottom: 0.85rem;">
+              Marque os opcionais que deseja incluir junto com o seu pedido ou agendamento:
+            </p>
+            <div id="addons-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.65rem;"></div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- Interactive Assistant + Reviews + Store Info -->
+    <section class="section section-subtle" id="assistente">
+      <div class="container hero-grid">
+        <!-- Assistant Bot -->
+        <div class="simulator-shell">
+          <div class="chat-header">
+            <div>
+              <div class="chat-header-title" id="bot-title">Assistente Virtual</div>
+              <div class="chat-header-status">● Dúvidas ou triagem em 3 toques</div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="bot-reset" style="padding: 0.3rem 0.65rem; font-size: 0.74rem;">Reiniciar</button>
+          </div>
+          <div class="chat-viewport" id="bot-viewport" aria-live="polite"></div>
+          <div class="chat-replies" id="bot-replies"></div>
+        </div>
+
+        <!-- Reviews & FAQ -->
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div>
+            <div class="eyebrow">Clientes da Região</div>
+            <h2 style="margin: 0 0 0.85rem; font-size: 1.45rem;">O que dizem sobre o nosso atendimento</h2>
+            <div id="reviews-container" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
+          </div>
+
+          <div>
+            <h3 style="margin: 0.5rem 0 0.75rem; font-size: 1.1rem;">Informações & Dúvidas Rápidas</h3>
+            <div class="faq-list" id="store-faq-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Owner Conversion Footer Box -->
+    <section class="section">
+      <div class="container">
+        <div class="case-card" style="flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; border: 2px solid var(--brand);">
+          <div style="max-width: 620px;">
+            <div class="eyebrow" style="margin-bottom: 0.25rem;">Gostou desta demonstração interativa?</div>
+            <h2 id="bottom-pitch-title" style="margin: 0 0 0.4rem; font-size: 1.35rem;">Ative esta página oficial com suas fotos, logo e preços em 24h!</h2>
+            <p style="margin: 0;">
+              Seus clientes montam o pedido/agendamento sozinhos no celular e tudo chega pronto no seu WhatsApp — <strong>sem pagar comissão por venda e sem mensalidade obrigatória</strong>.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.7rem;">
+            <a id="owner-activate-bottom" href="https://wa.me/5511939432371" target="_blank" rel="noopener" class="btn btn-primary">
+              Ativar Agora c/ Fernando (11 93943-2371)
+            </a>
+            <a href="index.html#planos" class="btn btn-secondary">Ver Pacotes (R$ 350 – R$ 790)</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <!-- Sticky Bottom Cart / Booking Bar -->
+  <div class="floating-cart-bar" id="floating-cart-bar">
+    <div>
+      <div style="font-size: 0.75rem; opacity: 0.85;" id="cart-bar-label">1 item selecionado</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1.1rem;" id="cart-bar-total">R$ 0,00</div>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="open-checkout-btn" style="padding: 0.65rem 1.15rem;">
+      Finalizar no WhatsApp →
+    </button>
+  </div>
+
+  <!-- Interactive Checkout / WhatsApp Comanda Modal -->
+  <div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+        <h3 id="modal-title" style="margin: 0; font-size: 1.2rem;">Finalizar via WhatsApp</h3>
+        <button type="button" id="close-modal-btn" class="btn btn-secondary btn-sm" style="padding: 0.3rem 0.65rem;">✕</button>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+        <div>
+          <label for="chk-client-name" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.25rem;">Seu Nome</label>
+          <input type="text" id="chk-client-name" class="input-field" placeholder="Ex: João Silva" />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem;">
+          <div>
+            <label for="chk-modality" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.25rem;">Modalidade</label>
+            <select id="chk-modality" class="select-field"></select>
+          </div>
+          <div>
+            <label for="chk-payment" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.25rem;">Pagamento</label>
+            <select id="chk-payment" class="select-field">
+              <option value="Pix (5% OFF aplicado!)">⚡ Pix (5% OFF)</option>
+              <option value="Cartão de Crédito / Débito">💳 Cartão</option>
+              <option value="Dinheiro / Combinar">💵 Dinheiro</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="chk-notes" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.25rem;">Horário preferido / Endereço ou Observação</label>
+          <input type="text" id="chk-notes" class="input-field" placeholder="Ex: Hoje às 18h30 / Rua das Flores, 120" />
+        </div>
+
+        <!-- Live Formatted Comanda Preview -->
+        <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 10px; padding: 0.85rem;">
+          <div style="font-size: 0.73rem; font-weight: 800; text-transform: uppercase; color: var(--brand); margin-bottom: 0.35rem;">
+            📋 Prévia da Comanda que chega no WhatsApp da Loja:
+          </div>
+          <pre id="comanda-preview" style="margin: 0; white-space: pre-wrap; font-family: 'JetBrains Mono', monospace; font-size: 0.77rem; color: var(--ink-primary); line-height: 1.45;"></pre>
+        </div>
+
+        <button type="button" id="send-comanda-wa" class="btn btn-primary" style="width: 100%;">
+          📲 Enviar Pedido / Agendamento no WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="demo-toast">Item adicionado!</div>
+
+  <script src="niches-data.js"></script>
   <script>
     const FERNANDO_WA = "5511939432371";
     const params = new URLSearchParams(window.location.search);
-    const nicheKey = ["barbearia", "delivery", "clinica", "oficina"].includes(params.get("nicho")) ? params.get("nicho") : "barbearia";
+    const rawNiche = params.get("nicho") || "barbearia";
+    const nicheKey = window.FV_NICHES[rawNiche] ? rawNiche : "barbearia";
+    const cfg = window.FV_NICHES[nicheKey];
+
+    const storeName = (params.get("loja") || cfg.defaultName).trim();
     const hood = (params.get("bairro") || "São Paulo").trim();
+    const customPromo = (params.get("promo") || cfg.defaultPromo).trim();
+    const storeWaRaw = (params.get("wa") || "").replace(/\D/g, "");
+    const initialMode = params.get("modo") || "light";
 
-    const CONFIG = {
-      barbearia: {
-        fallback: "Barbearia Dom Pedro",
-        subtitle: "Agende seu corte ou barba em 30 segundos direto pelo WhatsApp, sem fila de espera e sem baixar aplicativo.",
-        items: [
-          { title: "Combo Corte + Barba Terapia", meta: "Mais pedido • 50 min", price: "R$ 75" },
-          { title: "Corte Degradê / Social", meta: "Acabamento na navalha • 35 min", price: "R$ 45" },
-          { title: "Barba + Sobrancelha Express", meta: "Toalha quente • 25 min", price: "R$ 35" }
-        ],
-        steps: [
-          {
-            bot: (n) => `Olá! Bem-vindo à ${n} 💈 Qual serviço você quer agendar hoje?`,
-            opts: [
-              { label: "✂️ Combo Corte + Barba (R$ 75)", next: 1, s: "Combo Corte + Barba (R$ 75)" },
-              { label: "💈 Só Corte (R$ 45)", next: 1, s: "Corte (R$ 45)" }
-            ]
-          },
-          {
-            bot: () => "Perfeito! Qual período fica melhor pra você?",
-            opts: [
-              { label: "Hoje no fim da tarde", next: 2, t: "Hoje (Fim da tarde)" },
-              { label: "Amanhã pela manhã", next: 2, t: "Amanhã (Manhã)" },
-              { label: "Sábado", next: 2, t: "Sábado" }
-            ]
-          },
-          {
-            bot: (n, st) => `Agendamento pré-montado! ✅ Seu pedido de ${st.s} para ${st.t} já chega pronto no WhatsApp da ${n} só para confirmar!`,
-            opts: [{ label: "🔄 Testar novamente", next: 0 }]
-          }
-        ]
-      },
-      delivery: {
-        fallback: "Sabor & Brasa Delivery",
-        subtitle: "Peça direto da nossa cozinha pelo celular com condição especial no Pix e entrega rápida no bairro!",
-        items: [
-          { title: "Combo Casal Artesanal + Fritas", meta: "Campeão de vendas • Serve 2", price: "R$ 44,90" },
-          { title: "Combo Família Completo + Bebida 2L", meta: "Economia no pedido direto", price: "R$ 89,90" },
-          { title: "Individual Clássico / Açaí 500ml", meta: "Entrega expressa", price: "R$ 29,90" }
-        ],
-        steps: [
-          {
-            bot: (n) => `Bateu a fome? 😍 Bem-vindo ao Cardápio Direto de ${n}! Escolha seu pedido sem taxa de app:`,
-            opts: [
-              { label: "🍔 Combo Casal (R$ 44,90)", next: 1, s: "Combo Casal (R$ 44,90)" },
-              { label: "👨‍👩‍👧‍👦 Combo Família (R$ 89,90)", next: 1, s: "Combo Família (R$ 89,90)" }
-            ]
-          },
-          {
-            bot: () => "Quer entrega em casa ou retirada rápida no balcão?",
-            opts: [
-              { label: "🛵 Entrega Delivery (Pix)", next: 2, t: "Entrega Delivery • Pix" },
-              { label: "🏪 Retirada no Balcão (15 min)", next: 2, t: "Retirada no Balcão" }
-            ]
-          },
-          {
-            bot: (n, st) => `Pedido pronto! 🧾 ${st.s} (${st.t}) cai formatado direto no WhatsApp de ${n} — sem perder 25% de comissão para aplicativos!`,
-            opts: [{ label: "🔄 Testar novamente", next: 0 }]
-          }
-        ]
-      },
-      clinica: {
-        fallback: "Clínica Sorriso & Estética",
-        subtitle: "Agende sua avaliação com atendimento rápido, humanizado e confirmação imediata pelo WhatsApp.",
-        items: [
-          { title: "Avaliação Completa + Planejamento", meta: "Horários especiais esta semana", price: "Agendar" },
-          { title: "Limpeza / Procedimento Preventivo", meta: "Atendimento com hora marcada", price: "Consultar" },
-          { title: "Estética / Clareamento Avançado", meta: "Condições facilitadas", price: "Até 12x" }
-        ],
-        steps: [
-          {
-            bot: (n) => `Olá! Seja muito bem-vindo(a) à ${n} ✨ Qual atendimento você gostaria de agendar?`,
-            opts: [
-              { label: "🦷 Avaliação Geral", next: 1, s: "Avaliação Geral" },
-              { label: "✨ Procedimento Estético", next: 1, s: "Estética" }
-            ]
-          },
-          {
-            bot: () => "Qual turno é melhor para encaixarmos seu horário?",
-            opts: [
-              { label: "Período da Manhã", next: 2, t: "Turno Manhã" },
-              { label: "Tarde / Pós-17h", next: 2, t: "Tarde / Pós-17h" }
-            ]
-          },
-          {
-            bot: (n, st) => `Pré-agendado! ✅ A recepção da ${n} já recebe no WhatsApp seu interesse em ${st.s} (${st.t}) para confirmar na hora!`,
-            opts: [{ label: "🔄 Testar novamente", next: 0 }]
-          }
-        ]
-      },
-      oficina: {
-        fallback: "Centro Técnico Express",
-        subtitle: "Solicite orçamento rápido em segundos pelo celular com peças de procedência e garantia total.",
-        items: [
-          { title: "Diagnóstico & Orçamento Rápido", meta: "Resposta ágil no WhatsApp", price: "Grátis na aprovação" },
-          { title: "Manutenção / Troca de Peças Express", meta: "Garantia de 90 dias", price: "No mesmo dia" },
-          { title: "Agendamento Programado / Coleta", meta: "Sem ficar sem seu equipamento/veículo", price: "Sob medida" }
-        ],
-        steps: [
-          {
-            bot: (n) => `Olá! Autoatendimento rápido de ${n} 🔧 Como podemos te ajudar hoje?`,
-            opts: [
-              { label: "💰 Pedir Orçamento Rápido", next: 1, s: "Orçamento Rápido" },
-              { label: "📅 Agendar Serviço Hoje/Amanhã", next: 1, s: "Agendamento de Serviço" }
-            ]
-          },
-          {
-            bot: () => "Prefere trazer direto na unidade ou consultar busca/entrega?",
-            opts: [
-              { label: "Levar na loja hoje", next: 2, t: "Presencial Hoje" },
-              { label: "Consultar coleta / delivery", next: 2, t: "Coleta Delivery" }
-            ]
-          },
-          {
-            bot: (n, st) => `Triagem pronta! 🚀 A equipe da ${n} já recebe ${st.s} (${st.t}) mastigado no WhatsApp para fechar o serviço rápido!`,
-            opts: [{ label: "🔄 Testar novamente", next: 0 }]
-          }
-        ]
+    // Apply custom niche accent & initial mode
+    document.documentElement.style.setProperty("--brand", cfg.accent);
+    document.documentElement.style.setProperty("--brand-soft", cfg.accentSoft);
+    const themeBtn = document.getElementById("store-theme-btn");
+    if (initialMode === "dark") {
+      document.documentElement.setAttribute("data-mode", "dark");
+      themeBtn.textContent = "☀️";
+    }
+    themeBtn.addEventListener("click", () => {
+      const dark = document.documentElement.getAttribute("data-mode") === "dark";
+      if (dark) {
+        document.documentElement.removeAttribute("data-mode");
+        themeBtn.textContent = "🌙";
+      } else {
+        document.documentElement.setAttribute("data-mode", "dark");
+        themeBtn.textContent = "☀️";
       }
-    };
+    });
 
-    const cfg = CONFIG[nicheKey];
-    const storeName = (params.get("loja") || cfg.fallback).trim();
-
-    document.title = `${storeName} | Prévia Digital`;
-    document.getElementById("store-eyebrow").textContent = `Atendimento Rápido • ${hood}`;
-    document.getElementById("store-name").textContent = storeName;
-    document.getElementById("store-subtitle").textContent = cfg.subtitle;
-    document.getElementById("store-hood").textContent = hood;
+    // Populate Store Header & Hero
+    document.title = `${storeName} • ${hood} | Atendimento Digital`;
+    document.getElementById("header-store-name").textContent = storeName;
+    document.getElementById("header-store-hood").textContent = hood;
+    document.getElementById("header-store-rating").textContent = `★ ${cfg.rating}`;
+    document.getElementById("store-promo-text").textContent = customPromo;
+    document.getElementById("store-hours-badge").textContent = cfg.hours;
+    document.getElementById("store-eyebrow").textContent = `${cfg.shortLabel} • ${hood}`;
+    document.getElementById("store-hero-title").textContent = storeName;
+    document.getElementById("store-hero-subtitle").textContent = cfg.subtitle;
     document.getElementById("bot-title").textContent = `Assistente • ${storeName}`;
-    document.getElementById("owner-banner-text").textContent = `✨ Prévia exclusiva montada para ${storeName} (${hood}).`;
-    document.getElementById("bottom-pitch-title").textContent = `Quer ativar essa página oficial para ${storeName} em 24h?`;
+    document.getElementById("modal-title").textContent = cfg.cartTitle;
 
-    const waMsg = encodeURIComponent(`Olá Fernando! Acabei de testar a prévia que você montou para *${storeName}* (${hood}) e quero saber como colocar no ar!`);
-    const waHref = `https://wa.me/${FERNANDO_WA}?text=${waMsg}`;
-    document.getElementById("owner-activate-top").href = waHref;
-    document.getElementById("owner-activate-bottom").href = waHref;
+    // Owner Pitch Links
+    document.getElementById("owner-banner-text").textContent = `✨ Prévia exclusiva montada para ${storeName} (${hood}). Teste clicar nos itens!`;
+    document.getElementById("bottom-pitch-title").textContent = `Quer ativar esta página oficial para ${storeName} em 24h?`;
+    const pitchHref = `https://wa.me/${FERNANDO_WA}?text=${encodeURIComponent(
+      `Olá Fernando! Testei a página demonstrativa que você montou para *${storeName}* (${hood}) e quero colocar a versão oficial no ar!`
+    )}`;
+    document.getElementById("owner-activate-top").href = pitchHref;
+    document.getElementById("owner-activate-bottom").href = pitchHref;
+    document.getElementById("hide-owner-bar").addEventListener("click", () => {
+      document.getElementById("owner-top-bar").style.display = "none";
+    });
 
-    document.getElementById("store-services").innerHTML = cfg.items.map(it => `
-      <div class="case-card" style="padding: 1rem 1.25rem; flex-direction: row; align-items: center; justify-content: space-between;">
-        <div>
-          <div style="font-weight: 700; font-size: 0.96rem;">${it.title}</div>
-          <div style="font-size: 0.8rem; color: var(--ink-muted);">${it.meta}</div>
-        </div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--brand); font-size: 0.92rem; white-space: nowrap;">${it.price}</div>
-      </div>
-    `).join("");
+    // Modality options based on order vs booking
+    const modalitySelect = document.getElementById("chk-modality");
+    modalitySelect.innerHTML =
+      cfg.modeType === "order"
+        ? `<option value="Entrega Delivery">🛵 Entrega Delivery</option><option value="Retirada no Balcão">🏪 Retirada no Balcão</option>`
+        : `<option value="Atendimento Presencial">🏪 Presencial na Unidade</option><option value="Coleta / Online / Domicílio">📱 Online / Coleta</option>`;
 
-    let state = { step: 0, s: "", t: "" };
-    let history = [];
+    // Cart & Filter State
+    let selectedCategory = "Todos";
+    let searchTerm = "";
+    const cartQty = {}; // id -> qty
+    const selectedAddons = new Set();
 
-    function reset() {
-      state = { step: 0, s: "", t: "" };
-      history = [{ role: "bot", text: cfg.steps[0].bot(storeName, state) }];
-      render();
+    function formatBRL(v) {
+      if (!v || v <= 0) return "Sob consulta / Grátis";
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
-    function render() {
-      document.getElementById("bot-viewport").innerHTML = history.map(m =>
-        `<div class="bubble ${m.role === "bot" ? "bubble-bot" : "bubble-user"}">${m.text}</div>`
-      ).join("");
+    function showToast(msg) {
+      const t = document.getElementById("demo-toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1800);
+    }
 
-      const node = cfg.steps[state.step];
-      const rep = document.getElementById("bot-replies");
-      rep.innerHTML = node.opts.map((o, idx) =>
-        `<button type="button" class="reply-btn" data-idx="${idx}">${o.label}</button>`
-      ).join("");
-
-      rep.querySelectorAll(".reply-btn").forEach(b => {
+    // Categories
+    const allCats = ["Todos", ...cfg.categories];
+    const catTabsEl = document.getElementById("cat-tabs");
+    function renderCategories() {
+      catTabsEl.innerHTML = allCats
+        .map(
+          (c) =>
+            `<button type="button" class="niche-chip ${c === selectedCategory ? "active" : ""}" data-cat="${c}">${c}</button>`
+        )
+        .join("");
+      catTabsEl.querySelectorAll(".niche-chip").forEach((b) => {
         b.addEventListener("click", () => {
-          const o = node.opts[Number(b.dataset.idx)];
-          if (o.next === 0) return reset();
-          if (o.s) state.s = o.s;
-          if (o.t) state.t = o.t;
-          history.push({ role: "user", text: o.label });
-          state.step = o.next;
-          history.push({ role: "bot", text: cfg.steps[state.step].bot(storeName, state) });
-          render();
+          selectedCategory = b.dataset.cat;
+          renderCategories();
+          renderCatalog();
         });
       });
     }
 
-    document.getElementById("bot-reset").addEventListener("click", reset);
-    reset();
+    document.getElementById("catalog-search").addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderCatalog();
+    });
+
+    // Catalog Grid
+    function renderCatalog() {
+      const grid = document.getElementById("catalog-grid");
+      const filtered = cfg.services.filter((s) => {
+        const matchCat = selectedCategory === "Todos" || s.cat === selectedCategory;
+        const matchSearch =
+          !searchTerm ||
+          s.name.toLowerCase().includes(searchTerm) ||
+          s.desc.toLowerCase().includes(searchTerm);
+        return matchCat && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="padding: 1.5rem; color: var(--ink-muted);">Nenhum item encontrado para essa busca.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((s) => {
+          const q = cartQty[s.id] || 0;
+          return `
+            <article class="catalog-item ${q > 0 ? "selected" : ""}">
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.35rem;">
+                  <span style="font-size: 0.73rem; font-weight: 700; color: var(--ink-muted);">⏱ ${s.duration}</span>
+                  ${s.badge ? `<span class="item-badge">${s.badge}</span>` : ""}
+                </div>
+                <h3 style="margin: 0 0 0.3rem; font-size: 1.02rem; line-height: 1.3;">${s.name}</h3>
+                <p style="margin: 0; font-size: 0.84rem; color: var(--ink-secondary);">${s.desc}</p>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.65rem; border-top: 1px solid var(--border-light);">
+                <span style="font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.98rem; color: var(--brand);">
+                  ${formatBRL(s.price)}
+                </span>
+                ${
+                  q === 0
+                    ? `<button type="button" class="btn btn-primary btn-sm add-item-btn" data-id="${s.id}" style="padding: 0.42rem 0.85rem; font-size: 0.8rem;">+ ${cfg.actionVerb}</button>`
+                    : `<div class="qty-control">
+                        <button type="button" class="qty-btn dec-btn" data-id="${s.id}">−</button>
+                        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.86rem; min-width: 18px; text-align: center;">${q}</span>
+                        <button type="button" class="qty-btn inc-btn" data-id="${s.id}">+</button>
+                      </div>`
+                }
+              </div>
+            </article>`;
+        })
+        .join("");
+
+      grid.querySelectorAll(".add-item-btn, .inc-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.id;
+          cartQty[id] = (cartQty[id] || 0) + 1;
+          renderCatalog();
+          updateCartSummary();
+          showToast("✔️ Adicionado à sua seleção!");
+        });
+      });
+
+      grid.querySelectorAll(".dec-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.id;
+          cartQty[id] = Math.max(0, (cartQty[id] || 0) - 1);
+          if (cartQty[id] === 0) delete cartQty[id];
+          renderCatalog();
+          updateCartSummary();
+        });
+      });
+    }
+
+    // Addons
+    function renderAddons() {
+      const box = document.getElementById("addons-list");
+      box.innerHTML = cfg.addons
+        .map(
+          (a) => `
+          <label style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.65rem 0.85rem; border-radius: 9px; border: 1px solid var(--border-light); background: var(--bg-page); cursor: pointer; font-size: 0.83rem; font-weight: 600;">
+            <span style="display: flex; align-items: center; gap: 0.45rem;">
+              <input type="checkbox" class="addon-chk" data-id="${a.id}" style="accent-color: var(--brand); width: 16px; height: 16px;" />
+              ${a.name}
+            </span>
+            <span style="font-family: 'JetBrains Mono', monospace; color: var(--brand); white-space: nowrap;">
+              ${a.price > 0 ? `+ ${formatBRL(a.price)}` : "Incluso"}
+            </span>
+          </label>`
+        )
+        .join("");
+
+      box.querySelectorAll(".addon-chk").forEach((chk) => {
+        chk.addEventListener("change", () => {
+          if (chk.checked) selectedAddons.add(chk.dataset.id);
+          else selectedAddons.delete(chk.dataset.id);
+          updateCartSummary();
+        });
+      });
+    }
+
+    function calculateCart() {
+      let count = 0;
+      let subtotal = 0;
+      const lines = [];
+
+      cfg.services.forEach((s) => {
+        const q = cartQty[s.id] || 0;
+        if (q > 0) {
+          count += q;
+          subtotal += s.price * q;
+          lines.push(`• ${q}x ${s.name} (${formatBRL(s.price * q)})`);
+        }
+      });
+
+      cfg.addons.forEach((a) => {
+        if (selectedAddons.has(a.id)) {
+          subtotal += a.price;
+          lines.push(`  + Opcional: ${a.name} (${a.price > 0 ? formatBRL(a.price) : "Grátis"})`);
+        }
+      });
+
+      return { count, subtotal, lines };
+    }
+
+    function updateCartSummary() {
+      const { count, subtotal } = calculateCart();
+      document.getElementById("header-cart-count").textContent = count;
+      const bar = document.getElementById("floating-cart-bar");
+      if (count > 0) {
+        bar.classList.add("visible");
+        document.getElementById("cart-bar-label").textContent = `${count} ${count === 1 ? "item selecionado" : "itens selecionados"}`;
+        document.getElementById("cart-bar-total").textContent = subtotal > 0 ? `${formatBRL(subtotal)} (ou ${formatBRL(subtotal * 0.95)} no Pix)` : "Triagem Pronta";
+      } else {
+        bar.classList.remove("visible");
+      }
+      updateComandaPreview();
+    }
+
+    function buildComandaText() {
+      const { lines, subtotal } = calculateCart();
+      const client = document.getElementById("chk-client-name").value.trim() || "Cliente pelo Site";
+      const modality = modalitySelect.value;
+      const pay = document.getElementById("chk-payment").value;
+      const notes = document.getElementById("chk-notes").value.trim() || "A combinar";
+      const isPix = pay.startsWith("Pix");
+      const finalVal = isPix ? subtotal * 0.95 : subtotal;
+
+      const itemsBlock = lines.length ? lines.join("\n") : `• Atendimento rápido (${cfg.defaultName})`;
+      const totalLine =
+        subtotal > 0
+          ? `💰 *Total Estimado:* ${formatBRL(finalVal)}${isPix ? " (5% OFF no Pix aplicado)" : ""}`
+          : `💰 *Valor:* A confirmar na triagem`;
+
+      return (
+        `✅ *NOVO ATENDIMENTO PELO SITE*\n` +
+        `🏪 *${storeName}* (${hood})\n` +
+        `────────────────────\n` +
+        `👤 *Cliente:* ${client}\n` +
+        `📍 *Modalidade:* ${modality}\n\n` +
+        `*Itens Selecionados:*\n${itemsBlock}\n\n` +
+        `${totalLine}\n` +
+        `💳 *Pagamento:* ${pay}\n` +
+        `📝 *Detalhes/Horário:* ${notes}`
+      );
+    }
+
+    function updateComandaPreview() {
+      document.getElementById("comanda-preview").textContent = buildComandaText();
+    }
+
+    ["chk-client-name", "chk-modality", "chk-payment", "chk-notes"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateComandaPreview);
+      document.getElementById(id).addEventListener("change", updateComandaPreview);
+    });
+
+    // Modal Open/Close
+    const modal = document.getElementById("checkout-modal");
+    function openModal() {
+      updateComandaPreview();
+      modal.classList.add("open");
+    }
+    document.getElementById("open-checkout-btn").addEventListener("click", openModal);
+    document.getElementById("header-cart-btn").addEventListener("click", openModal);
+    document.getElementById("close-modal-btn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    document.getElementById("send-comanda-wa").addEventListener("click", () => {
+      const targetWa = storeWaRaw
+        ? storeWaRaw.startsWith("55")
+          ? storeWaRaw
+          : "55" + storeWaRaw
+        : FERNANDO_WA;
+      const prefix = storeWaRaw
+        ? ""
+        : "*(Simulação de como chega no WhatsApp da sua loja!)*\n\n";
+      const url = `https://wa.me/${targetWa}?text=${encodeURIComponent(prefix + buildComandaText())}`;
+      window.open(url, "_blank");
+    });
+
+    // Reviews & FAQs
+    document.getElementById("reviews-container").innerHTML = cfg.reviews
+      .map(
+        (r) => `
+        <div class="case-card" style="padding: 1rem 1.15rem; gap: 0.35rem;">
+          <div style="font-size: 0.8rem; font-weight: 800; color: var(--accent-warm);">★★★★★ <span style="color: var(--ink-primary); margin-left: 0.35rem;">${r.author}</span></div>
+          <p style="font-size: 0.85rem;">"${r.text}"</p>
+        </div>`
+      )
+      .join("");
+
+    const faqEl = document.getElementById("store-faq-list");
+    faqEl.innerHTML = cfg.faqs
+      .map(
+        (f, i) => `
+        <div class="faq-item ${i === 0 ? "open" : ""}">
+          <button type="button" class="faq-trigger">
+            <span>${f.q}</span>
+            <span>${i === 0 ? "−" : "+"}</span>
+          </button>
+          <div class="faq-answer">${f.a}</div>
+        </div>`
+      )
+      .join("");
+
+    faqEl.querySelectorAll(".faq-item").forEach((it) => {
+      const tr = it.querySelector(".faq-trigger");
+      tr.addEventListener("click", () => {
+        const open = it.classList.toggle("open");
+        tr.querySelector("span:last-child").textContent = open ? "−" : "+";
+      });
+    });
+
+    // 4-Step Interactive Bot with Typing Indicator
+    let botState = { step: 0, s: "", u: "", t: "" };
+    let botHistory = [];
+    let botTyping = false;
+
+    function nowStr() {
+      return new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function resetBot() {
+      botState = { step: 0, s: "", u: "", t: "" };
+      botTyping = false;
+      botHistory = [{ role: "bot", text: cfg.botSteps[0].bot(storeName, botState), time: nowStr() }];
+      renderBot();
+    }
+
+    function renderBot() {
+      const vp = document.getElementById("bot-viewport");
+      let html = botHistory
+        .map(
+          (m) => `
+          <div class="bubble ${m.role === "bot" ? "bubble-bot" : "bubble-user"}">
+            ${String(m.text).replace(/\*(.*?)\*/g, "<strong>$1</strong>")}
+            <span class="bubble-time">${m.time}</span>
+          </div>`
+        )
+        .join("");
+
+      if (botTyping) {
+        html += `<div class="bubble bubble-bot"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+      }
+      vp.innerHTML = html;
+      vp.scrollTop = vp.scrollHeight;
+
+      const rep = document.getElementById("bot-replies");
+      if (botTyping) {
+        rep.innerHTML = `<span style="font-size: 0.76rem; color: var(--ink-muted);">Digitando...</span>`;
+        return;
+      }
+
+      const node = cfg.botSteps[botState.step];
+      rep.innerHTML = node.opts
+        .map((o, idx) => `<button type="button" class="reply-btn" data-idx="${idx}">${o.label}</button>`)
+        .join("");
+
+      rep.querySelectorAll(".reply-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const o = node.opts[Number(b.dataset.idx)];
+          if (o.next === 0) return resetBot();
+          if (o.s) botState.s = o.s;
+          if (o.u) botState.u = o.u;
+          if (o.t) botState.t = o.t;
+          botHistory.push({ role: "user", text: o.label, time: nowStr() });
+          botState.step = o.next;
+          botTyping = true;
+          renderBot();
+
+          setTimeout(() => {
+            botTyping = false;
+            botHistory.push({
+              role: "bot",
+              text: cfg.botSteps[botState.step].bot(storeName, botState),
+              time: nowStr()
+            });
+            renderBot();
+          }, 380);
+        });
+      });
+    }
+
+    document.getElementById("bot-reset").addEventListener("click", resetBot);
+
+    renderCategories();
+    renderCatalog();
+    renderAddons();
+    updateCartSummary();
+    resetBot();
   </script>
 </body>
 </html>
